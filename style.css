@@ -12,10 +12,16 @@
   font-family: 'Poppins', sans-serif;
 }
 
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: white;
   color: var(--dark);
   line-height: 1.6;
+  padding-top: 80px; /* prevents navbar overlap */
 }
 
 .container {
@@ -24,11 +30,55 @@ body {
   margin: auto;
 }
 
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: var(--primary);
+  padding: 12px 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+  width: 85%;
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: white;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
 /* HERO */
 .hero {
   background: linear-gradient(135deg, var(--primary), #163d63);
   color: white;
-  padding: 100px 0;
+  padding: 120px 0 100px 0; /* more top padding */
+  margin-top: -1px; /* kills white line */
   text-align: center;
 }
 
@@ -149,10 +199,9 @@ h2 {
 }
 
 /* EDUCATION */
-/* EDUCATION */
 .edu-card {
-  background: var(--primary);   /* Same blue as theme */
-  color: white;                 /* White text */
+  background: var(--primary);
+  color: white;
   padding: 18px;
   margin: 12px 0;
   border-radius: 8px;
@@ -164,9 +213,8 @@ h2 {
 
 .edu-card:hover {
   transform: translateY(-4px);
-  background: #163d63; /* Slight darker blue on hover */
+  background: #163d63;
 }
-
 
 /* FOOTER */
 footer {
