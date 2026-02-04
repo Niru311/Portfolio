@@ -223,3 +223,38 @@ footer {
   text-align: center;
   padding: 20px;
 }
+
+/* Prevent page horizontal scroll */
+body {
+  overflow-x: hidden;
+}
+
+/* Make navbar responsive */
+.nav-container {
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none; /* Firefox */
+}
+
+.nav-container::-webkit-scrollbar {
+  display: none; /* Chrome, Edge */
+}
+
+/* Keep links in one line */
+.nav-links {
+  display: inline-flex;
+  gap: 20px;
+}
+
+/* Reduce spacing on smaller screens */
+@media (max-width: 768px) {
+  .nav-links {
+    gap: 15px;
+    font-size: 14px;
+  }
+
+  .logo {
+    font-size: 1rem;
+    margin-right: 10px;
+  }
+}
